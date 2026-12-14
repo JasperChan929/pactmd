@@ -1,0 +1,3 @@
+# Keep root dogfooding scan focused on pactmd's own docs (exclude test fixture repos).
+exclude:
+  - "fixtures/**"

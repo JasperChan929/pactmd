@@ -1,0 +1,30 @@
+{
+  "name": "pactmd-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@11.24.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package:local": "pnpm build && node scripts/package.mjs",
+    "bench:governance": "node scripts/bench-governance.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "pactmd": "node packages/cli/dist/index.js",
+    "pactmd:mcp": "node packages/mcp/dist/index.js"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.15.0",
+    "@types/picomatch": "^4.0.2",
+    "esbuild": "0.28.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

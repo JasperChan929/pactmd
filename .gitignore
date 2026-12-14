@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+.env
+.env.*
+!.env.example
+dist/
+.pactmd/
+coverage/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

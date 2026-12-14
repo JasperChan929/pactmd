@@ -1,0 +1,19 @@
+{
+  "name": "@pactmd/cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pactmd": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@pactmd/core": "workspace:*",
+    "@pactmd/mcp": "workspace:*",
+    "commander": "^13.1.0"
+  }
+}

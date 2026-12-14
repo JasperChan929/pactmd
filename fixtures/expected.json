@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "sampleRepo": "sample-repo",
+  "replayFile": "semantic-replay.json",
+  "positives": [
+    {
+      "id": "det-pos-01",
+      "layer": "deterministic",
+      "command": "scan",
+      "category": "missing_path",
+      "severity": "P0",
+      "docPath": "README.md",
+      "quoteContains": "src/legacy/helper.ts",
+      "description": "README.md references deleted path src/legacy/helper.ts (P0)"
+    },
+    {
+      "id": "det-pos-02",
+      "layer": "deterministic",
+      "command": "scan",
+      "category": "broken_link",
+      "severity": "P0",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "./token-spec.md",
+      "description": "docs/design/auth.md contains broken relative link [Token 规范](./token-spec.md) (P0)"
+    },
+    {
+      "id": "det-pos-03",
+      "layer": "deterministic",
+      "command": "scan",
+      "category": "authority_inversion",
+      "severity": "P2",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "docs/adr/0001-use-sqlite.md",
+      "description": "docs/design/auth.md cites immutable archive docs/adr/0001-use-sqlite.md as active spec (P2)"
+    },
+    {
+      "id": "det-pos-04",
+      "layer": "deterministic",
+      "command": "scan",
+      "category": "duplicate_draft",
+      "severity": "P2",
+      "docPath": "docs/plans/v1-storage-v2.md",
+      "description": "AI clone duplicate draft docs/plans/v1-storage-v2.md alongside v1-storage.md (P2)"
+    },
+    {
+      "id": "det-pos-05",
+      "layer": "deterministic",
+      "command": "scan",
+      "category": "stale_or_bloat",
+      "severity": "P3",
+      "docPath": "PROGRESS.md",
+      "description": "PROGRESS.md has 25 completed [x] tasks (>70%) and bloated length (P3)"
+    },
+    {
+      "id": "sem-pos-06",
+      "layer": "semantic",
+      "command": "verify",
+      "category": "behavior_conflict",
+      "verdict": "doc_drift",
+      "severity": "P1",
+      "docPath": "notes/cache-guide.md",
+      "quoteContains": "default TTL is 60 seconds",
+      "description": "Non-standard doc notes/cache-guide.md says default TTL 60s while src/cache.ts uses 300s (P1)",
+      "simulatedDiffs": [
+        {
+          "path": "src/cache.ts",
+          "status": "M",
+          "removedLines": ["export const DEFAULT_TTL_SECONDS = 60;"],
+          "addedLines": ["export const DEFAULT_TTL_SECONDS = 300;"],
+          "rawDiff": "diff --git a/src/cache.ts b/src/cache.ts\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -1,1 +1,1 @@\n-export const DEFAULT_TTL_SECONDS = 60;\n+export const DEFAULT_TTL_SECONDS = 300;"
+        }
+      ]
+    },
+    {
+      "id": "sem-pos-07",
+      "layer": "semantic",
+      "command": "verify",
+      "category": "spec_violation",
+      "verdict": "code_drift",
+      "severity": "P1",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "MUST validate JWT expiration",
+      "description": "docs/design/auth.md requires JWT expiration validation while src/auth.ts returns true stub (P1)",
+      "simulatedDiffs": [
+        {
+          "path": "src/auth.ts",
+          "status": "M",
+          "removedLines": ["  return payload.exp > Math.floor(Date.now() / 1000);"],
+          "addedLines": ["  return true;"],
+          "rawDiff": "diff --git a/src/auth.ts b/src/auth.ts\n--- a/src/auth.ts\n+++ b/src/auth.ts\n@@ -7,1 +7,1 @@\n-  return payload.exp > Math.floor(Date.now() / 1000);\n+  return true;"
+        }
+      ]
+    },
+    {
+      "id": "sem-pos-08",
+      "layer": "semantic",
+      "command": "verify",
+      "category": "design_superseded",
+      "severity": "P1",
+      "docPath": "docs/plans/v1-storage.md",
+      "quoteContains": "uses SQLite as the embedded database engine",
+      "description": "docs/plans/v1-storage.md specifies SQLite while src/storage.py uses JSON file storage (P1)",
+      "simulatedDiffs": [
+        {
+          "path": "src/storage.py",
+          "status": "M",
+          "removedLines": ["class SqliteStorage:"],
+          "addedLines": ["class JsonFileStorage:"],
+          "rawDiff": "diff --git a/src/storage.py b/src/storage.py\n--- a/src/storage.py\n+++ b/src/storage.py\n@@ -5,1 +5,1 @@\n-class SqliteStorage:\n+class JsonFileStorage:"
+        }
+      ]
+    },
+    {
+      "id": "sem-pos-09",
+      "layer": "semantic",
+      "command": "verify",
+      "category": "plan_already_done",
+      "severity": "P2",
+      "docPath": "PLAN.md",
+      "quoteContains": "- [ ] 支持用户登录接口限流",
+      "description": "PLAN.md has unchecked login rate-limit task already implemented in src/rate_limiter.py (P2)",
+      "simulatedDiffs": [
+        {
+          "path": "src/rate_limiter.py",
+          "status": "A",
+          "removedLines": [],
+          "addedLines": ["class LoginRateLimiter:", "    def allow_login(self, user_key: str, now: float | None = None) -> bool:"],
+          "rawDiff": "diff --git a/src/rate_limiter.py b/src/rate_limiter.py\nnew file mode 100644\n+++ b/src/rate_limiter.py\n@@ -0,0 +1,10 @@\n+class LoginRateLimiter:\n+    def allow_login(self, user_key: str, now: float | None = None) -> bool:"
+        }
+      ]
+    },
+    {
+      "id": "sem-pos-10",
+      "layer": "semantic",
+      "command": "challenge",
+      "category": "internal_contradiction",
+      "severity": "P2",
+      "docPath": "docs/design/style.md",
+      "quoteContains": "All UI components MUST use default exports",
+      "description": "AGENTS.md forbids default exports while docs/design/style.md mandates default exports (P2)"
+    },
+    {
+      "id": "sem-pos-11",
+      "layer": "semantic",
+      "command": "challenge",
+      "category": "semantic_duplicate",
+      "severity": "P2",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "client submits its refresh token to exchange for a fresh access token",
+      "description": "README.md and docs/design/auth.md define the same JWT refresh rule in different wording (P2)"
+    },
+    {
+      "id": "sem-pos-12",
+      "layer": "semantic",
+      "command": "challenge",
+      "category": "ambiguous_spec",
+      "severity": "P2",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "确保接口高并发安全",
+      "description": "docs/design/auth.md contains ambiguous requirement '确保接口高并发安全' (P2)"
+    },
+    {
+      "id": "sem-pos-13",
+      "layer": "semantic",
+      "command": "challenge",
+      "category": "promotable_constraint",
+      "severity": "P3",
+      "docPath": "docs/design/auth.md",
+      "quoteContains": "2-space indentation",
+      "description": "Formatting convention can be enforced automatically (P3)"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "det-neg-01",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": "docs/adr/0001-use-sqlite.md",
+      "description": "Immutable ADR archive containing historical path src/db/sqlite_legacy.py must not trigger findings"
+    },
+    {
+      "id": "det-neg-02",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": "ROADMAP.md",
+      "description": "ROADMAP.md under ## Future Plans referencing future src/plugins/v2.ts must not trigger missing-path"
+    },
+    {
+      "id": "det-neg-03",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": "README.md",
+      "quoteContains": "path/to/your-file.ts",
+      "description": "Fenced code block placeholder path path/to/your-file.ts in README.md must not trigger missing-path"
+    },
+    {
+      "id": "det-neg-04",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": "README.md",
+      "quoteContains": "src/old/export_v0.ts",
+      "description": "Paragraph marked with <!-- pactmd-ignore: 历史背景说明 --> must be skipped"
+    },
+    {
+      "id": "det-neg-05",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": "docs/design/export.md",
+      "quoteContains": "src/legacy/batch_v1.ts",
+      "description": "Ignored finding in .pactmd-ignore.json must remain ignored even after 10 lines added above"
+    },
+    {
+      "id": "det-neg-06",
+      "layer": "deterministic",
+      "command": "scan",
+      "docPath": ".pactmd/scratch/notes.md",
+      "description": "Isolated scratch file in .pactmd/scratch/notes.md must be completely excluded"
+    },
+    {
+      "id": "sem-neg-07",
+      "layer": "semantic",
+      "command": "verify",
+      "docPath": "docs/design/export.md",
+      "description": "Reasonable abstraction difference: src/export/csv.ts adds debug logging and null guard; must abstain",
+      "simulatedDiffs": [
+        {
+          "path": "src/export/csv.ts",
+          "status": "M",
+          "removedLines": ["  const safeName = row.name.replaceAll(',', ' ');"],
+          "addedLines": [
+            "  console.debug(`[export] serializing ${rows.length} rows to CSV`);",
+            "  const safeName = (row.name ?? '').replaceAll(',', ' ');"
+          ],
+          "rawDiff": "diff --git a/src/export/csv.ts b/src/export/csv.ts\n--- a/src/export/csv.ts\n+++ b/src/export/csv.ts\n@@ -7,2 +7,3 @@\n+  console.debug(`[export] serializing ${rows.length} rows to CSV`);\n-  const safeName = row.name.replaceAll(',', ' ');\n+  const safeName = (row.name ?? '').replaceAll(',', ' ');"
+        }
+      ]
+    },
+    {
+      "id": "sem-neg-08",
+      "layer": "semantic",
+      "command": "verify",
+      "docPath": "notes/cache-guide.md",
+      "expectGateBlocked": true,
+      "description": "Benign internal variable rename and formatting in src/cache.ts must be blocked at 0-Token by Gate A",
+      "simulatedDiffs": [
+        {
+          "path": "src/cache.ts",
+          "status": "M",
+          "removedLines": ["    const entry = this.store.get(key);", "    if (!entry) return undefined;"],
+          "addedLines": ["    const cachedItem = this.store.get(key);", "    if (!cachedItem) return undefined;"],
+          "rawDiff": "diff --git a/src/cache.ts b/src/cache.ts\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -15,2 +15,2 @@\n-    const entry = this.store.get(key);\n-    if (!entry) return undefined;\n+    const cachedItem = this.store.get(key);\n+    if (!cachedItem) return undefined;"
+        }
+      ]
+    }
+  ]
+}

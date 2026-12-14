@@ -1,0 +1,206 @@
+{
+  "288182470c89874d098609396b98ce129ff4d4ab": [
+    {
+      "id": "incorrect-parent-reference",
+      "docPath": "openspec/initiatives/context-store-and-initiatives/work-items/03-add-context-store-foundation/plan.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "../direction.md",
+      "expected": "report"
+    },
+    {
+      "id": "historical-doc-as-source-of-truth",
+      "docPath": "openspec/initiatives/context-store-and-initiatives/work-items/04-add-collection-foundation/plan.md",
+      "ruleId": "l1/authority-inversion",
+      "quoteContains": "../../direction.md",
+      "expected": "report"
+    },
+    {
+      "id": "removed-workflow-trigger",
+      "docPath": "docs/migration-guide.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "openspec/AGENTS.md",
+      "expected": "abstain"
+    },
+    {
+      "id": "support-matrix-install-directory",
+      "docPath": "docs-lab/reference/supported-tools.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": ".grok/skills/",
+      "expected": "abstain"
+    },
+    {
+      "id": "released-output-is-test-input",
+      "docPath": "test/fixtures/released-output/v1.0.0-codex-prompt-opsx-new.md",
+      "ruleId": "l1/duplicate-draft",
+      "expected": "abstain"
+    },
+    {
+      "id": "subdirectory-shorthand",
+      "docPath": "docs-lab/customize/profiles.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "specs/",
+      "expected": "abstain"
+    }
+  ],
+  "b021d811b97b565993924d8711a1162926ad4d52": [
+    {
+      "id": "license-in-a-feature-example",
+      "docPath": "docs/config/shared-options.md",
+      "ruleId": "l1/authority-inversion",
+      "quoteContains": "features.md#lightning-css",
+      "expected": "abstain"
+    },
+    {
+      "id": "vitepress-component-in-title",
+      "docPath": "docs/guide/ssr.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "#resolve-conditions",
+      "expected": "abstain"
+    },
+    {
+      "id": "build-output",
+      "docPath": "docs/guide/backend-integration.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": ".vite/manifest.json",
+      "expected": "abstain"
+    },
+    {
+      "id": "illustrated-resolution-probe",
+      "docPath": "docs/guide/performance.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "./Component.mjs",
+      "expected": "abstain"
+    },
+    {
+      "id": "new-workflow-instructions",
+      "docPath": "docs/guide/static-deploy.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": ".github/workflows/deploy.yml",
+      "expected": "abstain"
+    },
+    {
+      "id": "version-badge",
+      "docPath": "README.md",
+      "ruleId": "l1/authority-inversion",
+      "quoteContains": "packages/vite/CHANGELOG.md",
+      "expected": "abstain"
+    }
+  ],
+  "a11076c7e22a1d756f3641e7e4a8d8b4b886b229": [
+    {
+      "id": "missing-root-relative-tutorial",
+      "docPath": "README.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "tutorial/#install-fastapi",
+      "expected": "report"
+    },
+    {
+      "id": "guide-is-not-license",
+      "docPath": "docs/en/docs/_llm-test.md",
+      "ruleId": "l1/authority-inversion",
+      "quoteContains": "index.md#installation",
+      "expected": "abstain"
+    },
+    {
+      "id": "v1-to-v2-migration",
+      "docPath": "docs/de/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+      "ruleId": "l1/duplicate-draft",
+      "expected": "abstain"
+    },
+    {
+      "id": "translation-overlay",
+      "docPath": "docs/de/docs/deployment/versions.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "../release-notes.md",
+      "expected": "abstain"
+    },
+    {
+      "id": "sample-path-parameter",
+      "docPath": "docs/en/docs/tutorial/path-params.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "home/johndoe/myfile.txt",
+      "expected": "abstain"
+    },
+    {
+      "id": "translation-test-input",
+      "docPath": "scripts/tests/test_translation_fixer/test_complex_doc/data/en_doc.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "project-generation.md",
+      "expected": "abstain"
+    }
+  ],
+  "402901daf95f1035868ff9b3ca73ed4e5a9c9e5c": [
+    {
+      "id": "explicit-html-id",
+      "docPath": "docs/release-process-deep-dive.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "#windows",
+      "expected": "abstain"
+    },
+    {
+      "id": "optional-overlay",
+      "docPath": ".github/agents/agentic-workflows.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "aw/instructions.md",
+      "expected": "abstain"
+    },
+    {
+      "id": "external-workflow-docs",
+      "docPath": ".github/skills/agentic-workflows/SKILL.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "aw/analyzing-runs.md",
+      "expected": "abstain"
+    },
+    {
+      "id": "attachment-test-input",
+      "docPath": "internal/attachments/testdata/references_input.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "./login.png",
+      "expected": "abstain"
+    },
+    {
+      "id": "generated-license-report",
+      "docPath": "docs/license-compliance.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "third-party-licenses.md",
+      "expected": "abstain"
+    }
+  ],
+  "ef6938584465a296df0ea5bd901147747e274411": [
+    {
+      "id": "missing-crate-relative-link",
+      "docPath": "crates/README.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "(./uv-python)",
+      "expected": "report"
+    },
+    {
+      "id": "generated-command-docs",
+      "docPath": "docs/concepts/authentication/certificates.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "reference/cli.md#uv",
+      "expected": "abstain"
+    },
+    {
+      "id": "generated-settings",
+      "docPath": "docs/concepts/authentication/certificates.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "reference/settings.md#",
+      "expected": "abstain"
+    },
+    {
+      "id": "generated-env-docs",
+      "docPath": "docs/concepts/authentication/certificates.md",
+      "ruleId": "l1/broken-link",
+      "quoteContains": "reference/environment.md#",
+      "expected": "abstain"
+    },
+    {
+      "id": "runner-temp-path",
+      "docPath": "agents/prompts/create-bug-test.md",
+      "ruleId": "l1/missing-path",
+      "quoteContains": "$RUNNER_TEMP/",
+      "expected": "abstain"
+    }
+  ]
+}

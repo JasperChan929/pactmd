@@ -1,0 +1,20 @@
+{
+  "source": {"docPath": "rules.md", "line": 3},
+  "docs": {
+    "rules.md": "# Capacity\n\nWorkers must allow exactly 1000 concurrent jobs.\n\n## Scaling\n\nCompute memory using [capacity](#capacity).\n\n## Independent\n\nKeep the audit log for 30 days.",
+    "design.md": "# Sizing\n\nAllocate resources using [this rule](rules.md#scaling).\n\nSee [test](plan.md#trial).",
+    "plan.md": "# Trial\n\nRun tests using [the design](design.md#sizing).",
+    "copy.md": "# Queue\n\nWorkers must allow exactly 1000 concurrent jobs.",
+    "other.md": "See [logging](rules.md#independent).\n\nA separate measurement reported 1000 requests.",
+    "ignored.md": "# Hidden <!-- pactmd-ignore -->\n\nNEVER_EXPOSE [source](rules.md#capacity).",
+    "history.md": "---\npactmd: immutable\n---\n[capacity](rules.md#capacity)",
+    "example.md": "```md\n[source](rules.md#capacity)\n```"
+  },
+  "expected": [
+    ["copy.md", 3, "same-text", 1],
+    ["rules.md", 7, "section-link", 1],
+    ["design.md", 3, "section-link", 2],
+    ["plan.md", 3, "section-link", 3],
+    ["design.md", 5, "section-link", 4]
+  ]
+}

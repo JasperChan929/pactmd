@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "judgeId": "behavior-drift",
+      "requireDocPaths": ["notes/cache-guide.md"],
+      "requireChangedFiles": ["src/cache.ts"],
+      "requirePromptSubstrings": ["DEFAULT_TTL_SECONDS = 300"],
+      "findings": [
+        {
+          "category": "behavior_conflict",
+          "verdict": "doc_drift",
+          "severity": "P1",
+          "confidence": 0.96,
+          "docPath": "notes/cache-guide.md",
+          "headingPath": ["Cache Behavior Notes", "Expiration Defaults"],
+          "docQuote": "The cache default TTL is 60 seconds when callers omit an explicit timeout parameter.",
+          "codeEvidence": "`src/cache.ts` defines `DEFAULT_TTL_SECONDS = 300` (5 minutes), contradicting the documented 60 seconds.",
+          "evidencePaths": ["src/cache.ts"],
+          "reason": "Default cache TTL in notes/cache-guide.md (60s) conflicts with DEFAULT_TTL_SECONDS = 300 in src/cache.ts.",
+          "suggestedAction": {
+            "type": "replace",
+            "summary": "Update documented default TTL from 60 seconds to 300 seconds.",
+            "replacementText": "The cache default TTL is 300 seconds when callers omit an explicit timeout parameter."
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "behavior-drift",
+      "requireDocPaths": ["docs/design/auth.md"],
+      "requireChangedFiles": ["src/auth.ts"],
+      "requirePromptSubstrings": ["return true;"],
+      "findings": [
+        {
+          "category": "spec_violation",
+          "verdict": "code_drift",
+          "severity": "P1",
+          "confidence": 0.98,
+          "docPath": "docs/design/auth.md",
+          "headingPath": ["Authentication Design", "Token Validation"],
+          "docQuote": "The auth service (`src/auth.ts`) MUST validate JWT expiration (`exp`) on every request before granting access.",
+          "codeEvidence": "`src/auth.ts` `verifyJwtExpiration` returns `true` unconditionally, bypassing `exp` validation (violates INV-02).",
+          "evidencePaths": ["src/auth.ts"],
+          "reason": "Code implementation in src/auth.ts bypasses required JWT expiration validation with a stub `return true`.",
+          "suggestedAction": {
+            "type": "fix_code",
+            "summary": "Implement real UTC expiration check (`payload.exp > Math.floor(Date.now() / 1000)`) in src/auth.ts."
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "plan-sync",
+      "requireDocPaths": ["docs/plans/v1-storage.md"],
+      "requireChangedFiles": ["src/storage.py"],
+      "requirePromptSubstrings": ["JsonFileStorage"],
+      "findings": [
+        {
+          "category": "design_superseded",
+          "severity": "P1",
+          "confidence": 0.94,
+          "docPath": "docs/plans/v1-storage.md",
+          "headingPath": ["v1 Storage Plan", "Persistence Backend"],
+          "docQuote": "Milestone 1 storage in `src/storage.py` uses SQLite as the embedded database engine for storing workspace records.",
+          "codeEvidence": "`src/storage.py` implements `JsonFileStorage` using a local JSON file instead of SQLite.",
+          "evidencePaths": ["src/storage.py"],
+          "reason": "The SQLite plan in docs/plans/v1-storage.md has been superseded by JsonFileStorage in src/storage.py.",
+          "suggestedAction": {
+            "type": "replace",
+            "summary": "Update storage plan to reflect JSON file persistence or archive the outdated SQLite plan.",
+            "replacementText": "Milestone 1 storage in `src/storage.py` uses a local JSON file (`JsonFileStorage`) for storing workspace records."
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "plan-sync",
+      "requireDocPaths": ["PLAN.md"],
+      "requireChangedFiles": ["src/rate_limiter.py"],
+      "requirePromptSubstrings": ["LoginRateLimiter"],
+      "findings": [
+        {
+          "category": "plan_already_done",
+          "severity": "P2",
+          "confidence": 0.92,
+          "docPath": "PLAN.md",
+          "headingPath": ["Active Iteration Plan", "Security & Reliability Tasks"],
+          "docQuote": "- [ ] 支持用户登录接口限流",
+          "codeEvidence": "`src/rate_limiter.py` implements `LoginRateLimiter.allow_login` with a sliding-window rate limiter.",
+          "evidencePaths": ["src/rate_limiter.py"],
+          "reason": "The unchecked login rate-limiting task in PLAN.md is already implemented by LoginRateLimiter in src/rate_limiter.py.",
+          "suggestedAction": {
+            "type": "check_task",
+            "summary": "Mark the login rate-limiting task as completed [x].",
+            "replacementText": "- [x] 支持用户登录接口限流"
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "doc-contradiction",
+      "requireDocPaths": ["AGENTS.md", "docs/design/style.md"],
+      "findings": [
+        {
+          "category": "internal_contradiction",
+          "severity": "P2",
+          "confidence": 0.97,
+          "docPath": "docs/design/style.md",
+          "headingPath": ["Frontend & Component Style Guide", "Export Convention"],
+          "docQuote": "All UI components MUST use default exports (`export default Component`) so lazy route loaders can import them uniformly.",
+          "codeEvidence": "`AGENTS.md` INV-01 states that default exports are strictly forbidden across the codebase.",
+          "evidencePaths": ["AGENTS.md"],
+          "reason": "docs/design/style.md requires default exports, directly contradicting AGENTS.md INV-01 which forbids default exports.",
+          "suggestedAction": {
+            "type": "replace",
+            "summary": "Align docs/design/style.md with AGENTS.md INV-01 by requiring named exports.",
+            "replacementText": "All UI components MUST use named exports (`export function Component`) in compliance with AGENTS.md INV-01."
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "doc-contradiction",
+      "requireDocPaths": ["README.md", "docs/design/auth.md"],
+      "findings": [
+        {
+          "category": "semantic_duplicate",
+          "severity": "P2",
+          "confidence": 0.9,
+          "docPath": "docs/design/auth.md",
+          "headingPath": ["Authentication Design", "Refresh Token Rules"],
+          "docQuote": "Upon access token expiry, the client submits its refresh token to exchange for a fresh access token; any expired refresh token is rejected without issuing a new session.",
+          "codeEvidence": "`README.md` (JWT Refresh Policy) defines the same refresh-token exchange and expired-token rejection rule in different wording.",
+          "evidencePaths": ["README.md"],
+          "reason": "README.md and docs/design/auth.md duplicate the same JWT refresh policy in rephrased prose, risking divergence.",
+          "suggestedAction": {
+            "type": "merge",
+            "summary": "Keep the authoritative JWT refresh policy in docs/design/auth.md and replace README.md's copy with a link.",
+            "targetPath": "README.md"
+          }
+        }
+      ]
+    },
+    {
+      "judgeId": "spec-challenge",
+      "requireDocPaths": ["docs/design/auth.md"],
+      "findings": [
+        {
+          "category": "ambiguous_spec",
+          "severity": "P2",
+          "confidence": 0.89,
+          "docPath": "docs/design/auth.md",
+          "headingPath": ["Authentication Design", "Concurrency & Code Style"],
+          "docQuote": "- 确保接口高并发安全。",
+          "codeEvidence": "`docs/design/auth.md` omits concrete QPS target, concurrency model, or lock/idempotency acceptance boundary.",
+          "evidencePaths": ["docs/design/auth.md"],
+          "reason": "'确保接口高并发安全' is severely ambiguous without measurable throughput, idempotency, or race-condition bounds.",
+          "suggestedAction": {
+            "type": "manual_review",
+            "summary": "Specify concrete concurrency invariants (e.g., atomic token rotation, target QPS, rate limits)."
+          }
+        },
+        {
+          "category": "promotable_constraint",
+          "severity": "P3",
+          "confidence": 0.88,
+          "docPath": "docs/design/auth.md",
+          "headingPath": ["Authentication Design", "Concurrency & Code Style"],
+          "docQuote": "- All TypeScript files in auth must use 2-space indentation and single quotes for imports.",
+          "codeEvidence": "`docs/design/auth.md` enforces formatting rules in prose instead of a formatter/linter.",
+          "evidencePaths": ["docs/design/auth.md"],
+          "reason": "Indentation and quote style rules should be promoted to Biome/ESLint/Prettier rather than maintained in prose.",
+          "suggestedAction": {
+            "type": "promote_to_lint",
+            "summary": "Enforce 2-space indentation and single quotes in project linter/formatter config and drop from design prose."
+          }
+        }
+      ]
+    }
+  ]
+}

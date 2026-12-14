@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "fingerprint": "sha256:cf3a47194c8ea19f",
+      "ruleId": "l1/missing-path",
+      "docPath": "docs/design/export.md",
+      "reason": "Intentional historical batch reference retained after adding 10 lines above (line-drift resilience benchmark)",
+      "createdAt": "2026-01-15T00:00:00.000Z"
+    }
+  ]
+}
